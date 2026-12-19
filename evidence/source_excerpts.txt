@@ -1,0 +1,97 @@
+--- C.1 observer drops a shielded tx without a vault output: bifrost/pkg/chainclients/zcash/client.go:1286-1317 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/client.go#L1286-1317
+ 1286  func (zc *Client) ignoreShieldedTx(tx *rpc.TxVerbose, height int64) (bool, string) {
+ 1287  	if len(tx.Vin) > 0 && tx.Vin[0].IsCoinBase() {
+ 1288  		return true, "coinbase transaction"
+ 1289  	}
+ 1290  	if tx.HasSprout() {
+ 1291  		return true, "ignore sprout tx"
+ 1292  	}
+ 1293  	// Allow shielded transactions when they match the "shielded -> transparent inbound" pattern
+ 1294  	hasInbound := false
+ 1295  	for idx, vout := range tx.Vout {
+ 1296  		amount, err := zec.ZecToUint(vout.Value)
+ 1297  		if err != nil {
+ 1298  			zc.logger.Debug().
+ 1299  				Err(err).
+ 1300  				Str("txid", tx.Txid).
+ 1301  				Int("vout_index", idx).
+ 1302  				Float64("vout_value", vout.Value).
+ 1303  				Msg("skip shielded vout with invalid amount")
+ 1304  			continue
+ 1305  		}
+ 1306  		if amount.IsZero() {
+ 1307  			continue
+ 1308  		}
+ 1309  		addrs := zc.getAddressesFromScriptPubKey(vout.ScriptPubKey)
+ 1310  		if len(addrs) == 1 && zc.isAsgardAddress(addrs[0]) {
+ 1311  			hasInbound = true
+ 1312  		}
+ 1313  	}
+ 1314  	if hasInbound {
+ 1315  		return false, ""
+ 1316  	}
+ 1317  	return true, "shielded tx without asgard vout"
+
+--- C.2 inputs ordered oldest first: bifrost/pkg/chainclients/zcash/signer.go:185-193 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/signer.go#L185-193
+  185  	sort.Slice(eligible, func(i, j int) bool {
+  186  		if eligible[i].Height != eligible[j].Height {
+  187  			return eligible[i].Height < eligible[j].Height
+  188  		}
+  189  		if eligible[i].Txid != eligible[j].Txid {
+  190  			return eligible[i].Txid < eligible[j].Txid
+  191  		}
+  192  		return eligible[i].Vout < eligible[j].Vout
+  193  	})
+
+--- C.2 selection stops once the amount is covered: bifrost/pkg/chainclients/zcash/signer.go:247-251 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/signer.go#L247-251
+  247  		selected = append(selected, candidate)
+  248  		total = total.AddUint64(uint64(candidate.Value))
+  249  		if total.GTE(amount) && (!consolidate || int64(len(selected)) >= consolidationTarget) {
+  250  			break
+  251  		}
+
+--- C.3 no observed outbound means a new vault: x/mayachain/manager_slasher_current.go:1579-1583 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L1579-1583
+ 1579  func (s *SlasherVCUR) needsNewVault(ctx cosmos.Context, mgr Manager, vault Vault, signingTransPeriod, startHeight int64, tx TxOutItem) bool {
+ 1580  	outhashes := mgr.Keeper().GetObservedLink(ctx, tx.InHash)
+ 1581  	if len(outhashes) == 0 {
+ 1582  		return true
+ 1583  	}
+
+--- C.3 a different vault is chosen: x/mayachain/manager_slasher_current.go:635-642 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L635-642
+  635  					rep := int(age / signingTransPeriod)
+  636  					if vault.PubKey.Equals(available[rep%len(available)].PubKey) {
+  637  						// looks like the new vault is going to be the same as the
+  638  						// old vault, increment rep to ensure a differ asgard is
+  639  						// chosen (if there is more than one option)
+  640  						rep++
+  641  					}
+  642  					vault = available[rep%len(available)]
+
+--- C.3 the old item is marked as sent: x/mayachain/manager_slasher_current.go:721-725 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L721-725
+  721  			// because the txout item has been rescheduled, thus mark the replaced tx out item as already send out, even it is not
+  722  			// in this way bifrost will not send it out again cause node to be slashed.
+  723  			// OUTHASH ONE-SHOT INVARIANT: this non-empty sentinel is what the gate above
+  724  			// (tx.OutHash.IsEmpty) checks so the rescheduled item is not processed again.
+  725  			txs.TxArray[i].OutHash = common.BlankTxID
+
+--- C.4 the fix: a vault-funded shielded tx is kept: bifrost/pkg/chainclients/zcash/client.go:1342-1353 @ 3e272e957
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/bifrost/pkg/chainclients/zcash/client.go#L1342-1353
+ 1342  	// A shielded tx that spends a vault input is an Asgard outbound (or
+ 1343  	// consolidation) paying a shielded recipient with no transparent change.
+ 1344  	// It must be observed: if bifrost drops it, MAYA never sees the outbound,
+ 1345  	// treats it as unsigned, and reschedules it, which pays the recipient a
+ 1346  	// second time. Resolve the sender from the first transparent input.
+ 1347  	if len(tx.Vin) > 0 && tx.Vin[0].Txid != "" {
+ 1348  		sender, err := zc.getSender(tx)
+ 1349  		switch {
+ 1350  		case err == nil:
+ 1351  			if zc.isAsgardAddress(sender) {
+ 1352  				return false, "", nil
+ 1353  			}
+

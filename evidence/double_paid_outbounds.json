@@ -1,0 +1,94 @@
+{
+  "4629CE5EC9F31463EB98B8B9BA17B3B922C8D23BA8EBD67E7AE90D6F66096873": {
+    "consensus_height": 19730322,
+    "inbound": [
+      [
+        "t1RDCnMNpvVMfngtFkEYq38LxD9c7cQHGch",
+        [
+          {
+            "amount": "199628",
+            "asset": "ZEC.ZEC"
+          }
+        ]
+      ]
+    ],
+    "inbound_memo": "SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13",
+    "observed_at_height": "19730638",
+    "observed_payment": [
+      [
+        "40E355C08B4D81FEAC1F126526254ED692AD4AC139BB293174BE1F29D32F31F9",
+        "t1Wk5v6TGRrCoRh2jf3K37eZbFn55asyabp",
+        "170000"
+      ]
+    ],
+    "outbound_height": 19730322,
+    "planned_actions": 1,
+    "request_time_utc": "2026-12-15 21:23:17",
+    "scheduled": [
+      {
+        "amount": "170000",
+        "height": 19730322,
+        "memo": "REFUND:4629CE5EC9F31463EB98B8B9BA17B3B922C8D23BA8EBD67E7AE90D6F66096873",
+        "time_utc": "2026-12-15 21:23:17",
+        "to": "u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p",
+        "vault": "shjsm28zt8"
+      },
+      {
+        "amount": "170000",
+        "height": 19730622,
+        "memo": "REFUND:4629CE5EC9F31463EB98B8B9BA17B3B922C8D23BA8EBD67E7AE90D6F66096873",
+        "time_utc": "2026-12-15 21:51:51",
+        "to": "u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p",
+        "vault": "gw7sks62ev"
+      }
+    ],
+    "type": "refund",
+    "unobserved_first_payment": "3979701d74c56feaf3cbe9676f34dc7d9eb0459a387ceacb7070d501f5de5076"
+  },
+  "DF7347CEB9F6A97F01E2DEA7BB2916F2AA3355D17869B7BD9E801A411CE31F57": {
+    "consensus_height": 19732574,
+    "inbound": [
+      [
+        "maya15hmpgfya06fv7mftt0l7dfp7qqs46jrx4n29aj",
+        [
+          {
+            "amount": "8157737808",
+            "asset": "ZEC~ZEC"
+          }
+        ]
+      ]
+    ],
+    "inbound_memo": "trade-:zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q",
+    "observed_at_height": "19732970",
+    "observed_payment": [
+      [
+        "B9B2D4BAC63507468420D0DA13B057D7B19F538572E5FB3E68D2362432BA9814",
+        "t1WYfvm1oWGbUDtP1nE1QxJ4RioF47Fbjxe",
+        "8157707904"
+      ]
+    ],
+    "outbound_height": 19732645,
+    "planned_actions": 1,
+    "request_time_utc": "2026-12-16 00:58:04",
+    "scheduled": [
+      {
+        "amount": "8157707904",
+        "height": 19732574,
+        "memo": "OUT:DF7347CEB9F6A97F01E2DEA7BB2916F2AA3355D17869B7BD9E801A411CE31F57",
+        "time_utc": "2026-12-16 00:58:04",
+        "to": "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q",
+        "vault": "gw7sks62ev"
+      },
+      {
+        "amount": "8157707904",
+        "height": 19732945,
+        "memo": "OUT:DF7347CEB9F6A97F01E2DEA7BB2916F2AA3355D17869B7BD9E801A411CE31F57",
+        "time_utc": "2026-12-16 01:33:31",
+        "to": "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q",
+        "vault": "shjsm28zt8"
+      }
+    ],
+    "type": "trade",
+    "unobserved_first_payment": "c38ffc5d6f774ebc8fd4bc60877f723ee1b3b67df625dabfeaa2226c0095571a"
+  }
+}

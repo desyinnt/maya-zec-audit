@@ -1,0 +1,242 @@
+==============================================================================
+01  MAYAChain ZEC status snapshot
+==============================================================================
+version: {'current': '1.135.4', 'next': '1.135.4', 'querier': '1.135.4'}
+ZEC-related and global mimir: {'CONFMULTIPLIERBASISPOINTS-ZEC': 100000, 'HALTCHURNING': 1, 'HALTSIGNING': 0, 'HALTSIGNINGZEC': 1, 'HALTTRADING': 0, 'HALTZECCHAIN': 1, 'HALTZECTRADING': 1, 'MAXCONFIRMATIONS-ZEC': 30, 'MAXOUTBOUNDATTEMPTS': 0, 'OSTBPS-ZEC-ZEC': 50, 'SOLVENCYHALTZECCHAIN': 19781277, 'STOPSOLVENCYCHECKZEC': 0, 'ZECSHIELDEDMEMOENABLED': 1, 'ZECSHIELDEDMEMOTRIALDECRYPTION': 1}
+ZEC lastblock: [{'chain': 'ZEC', 'last_observed_in': 3681330, 'last_signed_out': 19771980, 'mayachain': 19781283}]
+  vault …rgju0n3tcm t1Xb8hmoasL5wqQwnQKotWRhkwn22YWANXi: MAYA record 882.43821519 ZEC, on chain 882.43821519 ZEC, record - chain 0.00000000 ZEC
+  vault …shjsm28zt8 t1WYfvm1oWGbUDtP1nE1QxJ4RioF47Fbjxe: MAYA record 897.76299216 ZEC, on chain 897.81559216 ZEC, record - chain -0.05260000 ZEC
+  vault …gw7sks62ev t1Wk5v6TGRrCoRh2jf3K37eZbFn55asyabp: MAYA record 1178.26301446 ZEC, on chain 1096.68503542 ZEC, record - chain 81.57797904 ZEC
+prices: {'maya_pool_ZEC': {'assetPriceUSD': 682.5317441458556, 'status': 'available'}, 'coingecko_zec_usd': 684.92}
+  wrote evidence/maya_status.json
+
+==============================================================================
+02  Unobserved ZEC vault payouts and the origin of their inputs
+==============================================================================
+
+c38ffc5d6f774ebc8fd4bc60877f723ee1b3b67df625dabfeaa2226c0095571a  (2026-12-16 01:06:39 UTC, ZEC block 3681237, vault …gw7sks62ev)
+  inputs: 27  values: {10000: 25, 4078773952: 2}  total 81.57797904 ZEC
+  transparent outputs: none
+  into Sapling: 81.57707904 ZEC   fee: 0.00090000 ZEC
+  inputs == payout + fee with no change: True
+
+3979701d74c56feaf3cbe9676f34dc7d9eb0459a387ceacb7070d501f5de5076  (2026-12-15 21:27:15 UTC, ZEC block 3680703, vault …shjsm28zt8)
+  inputs: 16  values: {16250: 16}  total 0.00260000 ZEC
+  transparent outputs: none
+  into Sapling: 0.00170000 ZEC   fee: 0.00090000 ZEC
+  inputs == payout + fee with no change: True
+
+funding transactions of those inputs: 43
+  senders: {'t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz': 27, 't1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj': 16}
+  for 3979701d74c5…: 16 txs, 2026-12-15 20:33:23 .. 2026-12-15 20:33:58 UTC, memos {'TRADE+:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7': 16}
+  for c38ffc5d6f77…: 27 txs, 2026-12-15 23:35:21 .. 2026-12-15 23:35:34 UTC, memos {'TRADE+:maya15hmpgfya06fv7mftt0l7dfp7qqs46jrx4n29aj': 27}
+  wrote evidence/unobserved_payout_inputs.csv (43 rows)
+
+related payouts that MAYAChain observed (all have a transparent change output back to the vault):
+  2026-12-14 05:35:48  1368fcb78270…  vault …rgju0n3tcm  inputs  1  change [('rgju0n3tcm', 85402699442)]  into Sapling 0.08971014
+  2026-12-14 08:49:23  c9d6cef8c4d4…  vault …shjsm28zt8  inputs  1  change [('shjsm28zt8', 20762759)]  into Sapling 0.00471038
+  2026-12-15 20:24:12  16019beb8596…  vault …shjsm28zt8  inputs  1  change [('shjsm28zt8', 96773245676)]  into Sapling 0.00169952
+  2026-12-15 21:02:26  5ef47775b280…  vault …gw7sks62ev  inputs  1  change [('gw7sks62ev', 2848244)]  into Sapling 0.00170000
+  2026-12-15 21:53:01  40e355c08b4d…  vault …gw7sks62ev  inputs  1  change [('gw7sks62ev', 1340003)]  into Sapling 0.00170000
+  2026-12-15 22:39:02  e6151b83dfea…  vault …rgju0n3tcm  inputs  2  change [('rgju0n3tcm', 1391198524)]  into Sapling 81.50424094
+  2026-12-15 23:15:10  845f8d9f9fe5…  vault …gw7sks62ev  inputs 11  change [('gw7sks62ev', 101518152448)]  into Sapling 0.05942000
+  2026-12-15 23:48:56  cb19ea2620f2…  vault …gw7sks62ev  inputs 17  change [('gw7sks62ev', 101510728638)]  into Sapling 81.57747904
+  2026-12-16 01:35:17  b9b2d4bac635…  vault …shjsm28zt8  inputs  1  change [('shjsm28zt8', 89768174641)]  into Sapling 81.57707904
+  wrote evidence/unobserved_payouts.json
+
+==============================================================================
+03  The two ZEC outbounds that were paid twice
+==============================================================================
+
+inbound DF7347CEB9F6A97F01E2DEA7BB2916F2AA3355D17869B7BD9E801A411CE31F57
+  trade requested 2026-12-16 00:58:04 UTC (MAYA 19732574); memo: trade-:zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q
+  from maya15hmpgfya06fv7mftt0l7dfp7qqs46jrx4n29aj  [{'amount': '8157737808', 'asset': 'ZEC~ZEC'}]
+  scheduled_outbound at MAYA 19732574 (2026-12-16 00:58:04 UTC) -> vault …gw7sks62ev 81.57707904 ZEC to zs1j0fx5zz8dsujfqenv…
+  scheduled_outbound at MAYA 19732945 (2026-12-16 01:33:31 UTC) -> vault …shjsm28zt8 81.57707904 ZEC to zs1j0fx5zz8dsujfqenv…
+  first payment (never observed): c38ffc5d6f774ebc8fd4bc60877f723ee1b3b67df625dabfeaa2226c0095571a
+  observed payment: B9B2D4BAC63507468420D0DA13B057D7B19F538572E5FB3E68D2362432BA9814 from t1WYfvm1oWGbUDtP1nE1QxJ4RioF47Fbjxe  81.57707904 ZEC (observed at MAYA 19732970)
+  planned actions: 1; MAYAChain records one payment, two were made
+
+inbound 4629CE5EC9F31463EB98B8B9BA17B3B922C8D23BA8EBD67E7AE90D6F66096873
+  refund requested 2026-12-15 21:23:17 UTC (MAYA 19730322); memo: SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3
+  from t1RDCnMNpvVMfngtFkEYq38LxD9c7cQHGch  [{'amount': '199628', 'asset': 'ZEC.ZEC'}]
+  scheduled_outbound at MAYA 19730322 (2026-12-15 21:23:17 UTC) -> vault …shjsm28zt8 0.00170000 ZEC to u12urm4keq3d8ssh0cux…
+  scheduled_outbound at MAYA 19730622 (2026-12-15 21:51:51 UTC) -> vault …gw7sks62ev 0.00170000 ZEC to u12urm4keq3d8ssh0cux…
+  first payment (never observed): 3979701d74c56feaf3cbe9676f34dc7d9eb0459a387ceacb7070d501f5de5076
+  observed payment: 40E355C08B4D81FEAC1F126526254ED692AD4AC139BB293174BE1F29D32F31F9 from t1Wk5v6TGRrCoRh2jf3K37eZbFn55asyabp  0.00170000 ZEC (observed at MAYA 19730638)
+  planned actions: 1; MAYAChain records one payment, two were made
+  wrote evidence/double_paid_outbounds.json
+
+==============================================================================
+04  Trade accounts used in the ZEC incident
+==============================================================================
+
+account A: maya15hmpgfya06fv7mftt0l7dfp7qqs46jrx4n29aj
+  actions 187: 2026-12-14 05:23:41 .. 2026-12-16 00:58:04 UTC
+  deposits (sender, amount x count):
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  10.17193816 x 16
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  10.17175750 x 16
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  81.36851416 x 2
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  81.57734904 x 1
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  40.78773952 x 2
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  40.75137047 x 2
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  27.12370472 x 3
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  0.09000000 x 1
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  0.00010000 x 133
+    t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz  0.00500000 x 1
+  total deposited 814.37114206 ZEC; total withdrawn 814.36946618 ZEC; difference 0.00167588; MAYAChain trade record 0.00167588 -> match: True
+    withdrawal 2026-12-14 05:34:22  6C15692ECF85…  0.09000000 ZEC -> zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8971014:1368FCB782705CDC4A14AC8
+    withdrawal 2026-12-14 08:45:43  3E04A380D3F5…  0.00500000 ZEC -> zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:471038:C9D6CEF8C4D46C80B1EB51D4
+    withdrawal 2026-12-14 13:53:45  1768EDD51FB7…  162.75181056 ZEC -> t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16275152010:36C2E7B7BE3825461DB386EC74D33F4A4E236FB2F7E4A39D5F409E21E6667E
+    withdrawal 2026-12-14 14:31:45  F6C9F7432873…  162.74902000 ZEC -> t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16274872834:1B751F88A2D8DAA96ED799C5710EF270277D8E9ACE0F26D30F8ABB34F4F93E
+    withdrawal 2026-12-14 17:00:20  7AEE5868E60C…  81.37401416 ZEC -> t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:8137372082:1E10FE130D4A6CF50E7750947CA409B03A7011E7B819D7337D8D478A84F3463
+    withdrawal 2026-12-14 17:50:09  B0FB83A03D4D…  162.73992832 ZEC -> t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16273963396:277EDF9286CBD1C20D2FFA886426053C01020C5ECB88D22EEF5CF863850A4D
+    withdrawal 2026-12-15 22:30:50  9AC25FDD23DE…  81.50453758 ZEC -> zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8150424094:E6151B83DFEA98FB494C
+    withdrawal 2026-12-15 23:41:32  0A7B739C40E6…  81.57777748 ZEC -> zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8157747904:CB19EA2620F2A308BD38
+    withdrawal 2026-12-16 00:58:04  DF7347CEB9F6…  81.57737808 ZEC -> zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8157707904:B9B2D4BAC63507468420
+  other actions: [['2026-12-14 05:23:41', 'swap', 't1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz', [{'amount': '5000000', 'asset': 'ZEC.ZEC'}]]]
+  wrote evidence/account_A_withdrawals.csv (9 rows)
+
+account B: maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7
+  actions 68: 2026-12-15 20:07:15 .. 2026-12-15 22:45:54 UTC
+  deposits (sender, amount x count):
+    t1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj  0.00377000 x 21
+    t1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj  0.00016250 x 47
+  total deposited 0.08680750 ZEC; total withdrawn 0.00000000 ZEC; difference 0.08680750; MAYAChain trade record 0.08680750 -> match: True
+  wrote evidence/account_B_withdrawals.csv (0 rows)
+
+refunded swaps sent from t1RDCnMNpvVMfngtFkEYq38LxD9c7cQHGch on 15 December: 4
+  2026-12-15 20:21:36  in 0.00199556 -> zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:169952:16019BEB8596D6
+  2026-12-15 20:33:29  in 0.00199592 -> zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:170000:5EF47775B28026
+  2026-12-15 21:23:17  in 0.00199628 -> zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:170000:40E355C08B4D81
+  2026-12-15 22:44:50  in 0.05971652 -> zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:5942000:845F8D9F9FE5B
+  memo: SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13
+  refund reason: emit asset 175674139510 less than price limit 10000000000000
+  wrote evidence/refunded_swaps.csv (4 rows)
+  wrote evidence/actor_accounts.json
+
+==============================================================================
+05  Public issue / merge request timeline
+==============================================================================
+  2020-09-26 22:45  thorchain/thornode   #631   closed  2020-10-05 02:10 heimdallthor     Re-schedule  outbound transactions
+  2021-03-30 01:16  thorchain/thornode   #860   closed  2021-04-19 02:42 heimdallthor     [BUG] Mark Previous txout item as sent when it get rescheduled
+  2026-07-20 15:10  mayachain/mayanode   !818   merged  2026-07-20 18:39 Bitol            [V130] store migration: reschedule stale ZEC outbounds from hardfork cha
+  2026-08-09 16:38  mayachain/mayanode   #274   closed  2026-08-31 18:30 maxgonin92       ZEC inbound observation stalled since 2026-08-08 — deposit absorbed into
+  2026-09-27 07:48  thorchain/thornode   #3365  opened                   ahdzib           BTC auto-halt at 27999003: false "missing tx out" slash after outbound r
+  2026-09-30 21:31  thorchain/thornode   !5156  opened                   ahdzib           fix(utxo): recover outbounds invalidated before mining
+  2026-11-06 14:56  mayachain/mayanode   !903   merged  2026-11-06 18:06 Bitol            [v1.135.4] fix(zec): sign ZEC outbounds under NU7 (0x77190ad9) and retir
+  2026-12-09 22:03  mayachain/mayanode   #351   opened                   Bitol            ZEC: agree on the signing branch before the next network upgrade (NU8)
+  2026-12-10 22:30  mayachain/mayanode   !923   merged  2026-12-11 18:55 ahdzib           [Version-unspecific] fix(zec): sign ZEC outbounds under the NU8 branch (
+  2026-12-11 20:23  mayachain/mayanode   !925   merged  2026-12-13 04:25 Bitol            [v1.135.5] fix(zec): stop Sapling outputs after NU8 (ZIP 219) #check-lin
+  2026-12-15 12:53  mayachain/mayanode   !927   merged  2026-12-17 00:17 Bitol            [v1.135.5] fix(zec): refuse the Sapling switch without a ZEC height, gat
+  2026-12-16 23:01  mayachain/mayanode   !928   closed  2026-12-16 23:30 ahdzib           Draft: [v1.135.5] fix(bifrost/zec): stop a ZEC double payout from unobse
+  2026-12-17 00:20  mayachain/mayanode   !929   merged  2026-12-17 12:26 Bitol            [v1.135.5] fix(zec): recover unpayable ZEC outbounds past unrelated outb
+  2026-12-17 15:49  mayachain/mayanode   !930   merged  2026-12-17 23:15 Bitol            [v1.135.5] fix(bifrost/zec): stop a ZEC double payout from unobservable 
+  2026-12-17 15:49  mayachain/mayanode   !931   merged  2026-12-17 23:16 Bitol            [v1.135.5] fix(bifrost/zec): stop a ZEC double payout from unobservable 
+  2026-12-18 03:24  mayachain/mayanode   !932   merged  2026-12-18 13:16 Bitol            [v1.135.5] fix(zec): write down the ZEC vault records after the unobserv
+  2026-12-18 03:24  mayachain/mayanode   !933   merged  2026-12-18 13:17 Bitol            [v1.135.5] fix(zec): write down the ZEC vault records after the unobserv
+  2026-12-18 23:28  mayachain/mayanode   !934   opened                   Bitol            [v1.135.6] fix: keep outbounds on their vault, canonical destinations, s
+  wrote evidence/repo_timeline.csv (18 rows)
+
+==============================================================================
+06  MAYAChain source excerpts
+==============================================================================
+--- C.1 observer drops a shielded tx without a vault output: bifrost/pkg/chainclients/zcash/client.go:1286-1317 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/client.go#L1286-1317
+ 1286  func (zc *Client) ignoreShieldedTx(tx *rpc.TxVerbose, height int64) (bool, string) {
+ 1287  	if len(tx.Vin) > 0 && tx.Vin[0].IsCoinBase() {
+ 1288  		return true, "coinbase transaction"
+ 1289  	}
+ 1290  	if tx.HasSprout() {
+ 1291  		return true, "ignore sprout tx"
+ 1292  	}
+ 1293  	// Allow shielded transactions when they match the "shielded -> transparent inbound" pattern
+ 1294  	hasInbound := false
+ 1295  	for idx, vout := range tx.Vout {
+ 1296  		amount, err := zec.ZecToUint(vout.Value)
+ 1297  		if err != nil {
+ 1298  			zc.logger.Debug().
+ 1299  				Err(err).
+ 1300  				Str("txid", tx.Txid).
+ 1301  				Int("vout_index", idx).
+ 1302  				Float64("vout_value", vout.Value).
+ 1303  				Msg("skip shielded vout with invalid amount")
+ 1304  			continue
+ 1305  		}
+ 1306  		if amount.IsZero() {
+ 1307  			continue
+ 1308  		}
+ 1309  		addrs := zc.getAddressesFromScriptPubKey(vout.ScriptPubKey)
+ 1310  		if len(addrs) == 1 && zc.isAsgardAddress(addrs[0]) {
+ 1311  			hasInbound = true
+ 1312  		}
+ 1313  	}
+ 1314  	if hasInbound {
+ 1315  		return false, ""
+ 1316  	}
+ 1317  	return true, "shielded tx without asgard vout"
+
+--- C.2 inputs ordered oldest first: bifrost/pkg/chainclients/zcash/signer.go:185-193 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/signer.go#L185-193
+  185  	sort.Slice(eligible, func(i, j int) bool {
+  186  		if eligible[i].Height != eligible[j].Height {
+  187  			return eligible[i].Height < eligible[j].Height
+  188  		}
+  189  		if eligible[i].Txid != eligible[j].Txid {
+  190  			return eligible[i].Txid < eligible[j].Txid
+  191  		}
+  192  		return eligible[i].Vout < eligible[j].Vout
+  193  	})
+
+--- C.2 selection stops once the amount is covered: bifrost/pkg/chainclients/zcash/signer.go:247-251 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/bifrost/pkg/chainclients/zcash/signer.go#L247-251
+  247  		selected = append(selected, candidate)
+  248  		total = total.AddUint64(uint64(candidate.Value))
+  249  		if total.GTE(amount) && (!consolidate || int64(len(selected)) >= consolidationTarget) {
+  250  			break
+  251  		}
+
+--- C.3 no observed outbound means a new vault: x/mayachain/manager_slasher_current.go:1579-1583 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L1579-1583
+ 1579  func (s *SlasherVCUR) needsNewVault(ctx cosmos.Context, mgr Manager, vault Vault, signingTransPeriod, startHeight int64, tx TxOutItem) bool {
+ 1580  	outhashes := mgr.Keeper().GetObservedLink(ctx, tx.InHash)
+ 1581  	if len(outhashes) == 0 {
+ 1582  		return true
+ 1583  	}
+
+--- C.3 a different vault is chosen: x/mayachain/manager_slasher_current.go:635-642 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L635-642
+  635  					rep := int(age / signingTransPeriod)
+  636  					if vault.PubKey.Equals(available[rep%len(available)].PubKey) {
+  637  						// looks like the new vault is going to be the same as the
+  638  						// old vault, increment rep to ensure a differ asgard is
+  639  						// chosen (if there is more than one option)
+  640  						rep++
+  641  					}
+  642  					vault = available[rep%len(available)]
+
+--- C.3 the old item is marked as sent: x/mayachain/manager_slasher_current.go:721-725 @ c8639d89c
+    https://gitlab.com/mayachain/mayanode/-/blob/c8639d89c4bc27e93d1bd5b4408ed5fd8e8df825/x/mayachain/manager_slasher_current.go#L721-725
+  721  			// because the txout item has been rescheduled, thus mark the replaced tx out item as already send out, even it is not
+  722  			// in this way bifrost will not send it out again cause node to be slashed.
+  723  			// OUTHASH ONE-SHOT INVARIANT: this non-empty sentinel is what the gate above
+  724  			// (tx.OutHash.IsEmpty) checks so the rescheduled item is not processed again.
+  725  			txs.TxArray[i].OutHash = common.BlankTxID
+
+--- C.4 the fix: a vault-funded shielded tx is kept: bifrost/pkg/chainclients/zcash/client.go:1342-1353 @ 3e272e957
+    https://gitlab.com/mayachain/mayanode/-/blob/3e272e957ce656133bf38946affdfa8ec2ff84d0/bifrost/pkg/chainclients/zcash/client.go#L1342-1353
+ 1342  	// A shielded tx that spends a vault input is an Asgard outbound (or
+ 1343  	// consolidation) paying a shielded recipient with no transparent change.
+ 1344  	// It must be observed: if bifrost drops it, MAYA never sees the outbound,
+ 1345  	// treats it as unsigned, and reschedules it, which pays the recipient a
+ 1346  	// second time. Resolve the sender from the first transparent input.
+ 1347  	if len(tx.Vin) > 0 && tx.Vin[0].Txid != "" {
+ 1348  		sender, err := zc.getSender(tx)
+ 1349  		switch {
+ 1350  		case err == nil:
+ 1351  			if zc.isAsgardAddress(sender) {
+ 1352  				return false, "", nil
+ 1353  			}
+
+  wrote evidence/source_excerpts.txt
+

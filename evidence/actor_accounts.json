@@ -1,0 +1,180 @@
+{
+  "A": {
+    "actions": 187,
+    "address": "maya15hmpgfya06fv7mftt0l7dfp7qqs46jrx4n29aj",
+    "deposited_zat": 81437114206,
+    "deposits": [
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        9000000,
+        1
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        500000,
+        1
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        10000,
+        133
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        1017193816,
+        16
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        1017175750,
+        16
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        2712370472,
+        3
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        8136851416,
+        2
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        4075137047,
+        2
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        4078773952,
+        2
+      ],
+      [
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz",
+        8157734904,
+        1
+      ]
+    ],
+    "trade_record_units": 167588,
+    "withdrawals": [
+      [
+        "2026-12-14 05:34:22",
+        "19705227",
+        "6C15692ECF85878D0E788AE302F87B028DA8B1F45A86515DE50671EBB28BD690",
+        9000000,
+        "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8971014:1368FCB782705CDC4A14AC842D782AA781BA9438DBB5E49A6A149C21E370194A"
+      ],
+      [
+        "2026-12-14 08:45:43",
+        "19707238",
+        "3E04A380D3F5A77AAF90FC3971E251878E7E9E4C7B7FB2BCEEE30BF260D0B5F3",
+        500000,
+        "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:471038:C9D6CEF8C4D46C80B1EB51D4FD9B1DA9CEF5D54A796D87B7AAB1211E8BB720A0"
+      ],
+      [
+        "2026-12-14 13:53:45",
+        "19710476",
+        "1768EDD51FB74381BEC3B9B33BFA5B8918DB93B2FBBA0871C10A7BBE298C97AA",
+        16275181056,
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16275152010:36C2E7B7BE3825461DB386EC74D33F4A4E236FB2F7E4A39D5F409E21E6667E44"
+      ],
+      [
+        "2026-12-14 14:31:45",
+        "19710875",
+        "F6C9F7432873F252DEC334F9E94FFC6EA474CA684126DEC44F6FB6BD05A60DC3",
+        16274902000,
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16274872834:1B751F88A2D8DAA96ED799C5710EF270277D8E9ACE0F26D30F8ABB34F4F93EA1"
+      ],
+      [
+        "2026-12-14 17:00:20",
+        "19712436",
+        "7AEE5868E60C3D98F285FB12A7FB69C4185A22D1C0B54B177C53B3D5F5E4A15C",
+        8137401416,
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:8137372082:1E10FE130D4A6CF50E7750947CA409B03A7011E7B819D7337D8D478A84F34631"
+      ],
+      [
+        "2026-12-14 17:50:09",
+        "19712958",
+        "B0FB83A03D4DAACC85FAF306E2E91B03DF4FCF744BF1B9E30DCDB8C7EC14AE9F",
+        16273992832,
+        "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz:16273963396:277EDF9286CBD1C20D2FFA886426053C01020C5ECB88D22EEF5CF863850A4D63"
+      ],
+      [
+        "2026-12-15 22:30:50",
+        "19731031",
+        "9AC25FDD23DE709C504216DCA6FCC95AB70D2D4A1BC46FB047D5135AEF3F39FF",
+        8150453758,
+        "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8150424094:E6151B83DFEA98FB494C6AC5CB9E1DB0CBE4194838CFE164153AC60B4FC9345F"
+      ],
+      [
+        "2026-12-15 23:41:32",
+        "19731770",
+        "0A7B739C40E6104DE6C4B07102B63D5B160B4D9A660A486AA99429D8B20CD08A",
+        8157777748,
+        "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8157747904:CB19EA2620F2A308BD38BD079FAF325AAD34017B5E6C40F9A9253A705E2746EC"
+      ],
+      [
+        "2026-12-16 00:58:04",
+        "19732574",
+        "DF7347CEB9F6A97F01E2DEA7BB2916F2AA3355D17869B7BD9E801A411CE31F57",
+        8157737808,
+        "zs1j0fx5zz8dsujfqenv7savx8t7h96lz3y6hszfc92mxwy2ta36hldqshaydjh533jjecvuwpdv0q:8157707904:B9B2D4BAC63507468420D0DA13B057D7B19F538572E5FB3E68D2362432BA9814"
+      ]
+    ],
+    "withdrawn_zat": 81436946618
+  },
+  "B": {
+    "actions": 68,
+    "address": "maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7",
+    "deposited_zat": 8680750,
+    "deposits": [
+      [
+        "t1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj",
+        16250,
+        47
+      ],
+      [
+        "t1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj",
+        377000,
+        21
+      ]
+    ],
+    "trade_record_units": 8680750,
+    "withdrawals": [],
+    "withdrawn_zat": 0
+  },
+  "refunded_swaps": [
+    [
+      "2026-12-15 20:21:36",
+      "836C170996547F5C7E4B28E896BB7A24A17A61AF99F6D72FC42710B88D308346",
+      "199556",
+      "zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:169952:16019BEB8596D67A2CB3EEF1BB6E204070F3F62F8111C7E5286CA17F273CA74F",
+      "SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13",
+      "emit asset 175674139510 less than price limit 10000000000000"
+    ],
+    [
+      "2026-12-15 20:33:29",
+      "4F5BC0F0D9DD3FB608B56CB768C716955BE4B6893130868A4B762696739EC42F",
+      "199592",
+      "zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:170000:5EF47775B2802669E988189BF0523DBF919C166D54C09A971325A3654636A715",
+      "SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13",
+      "emit asset 175613250836 less than price limit 10000000000000"
+    ],
+    [
+      "2026-12-15 21:23:17",
+      "4629CE5EC9F31463EB98B8B9BA17B3B922C8D23BA8EBD67E7AE90D6F66096873",
+      "199628",
+      "zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:170000:40E355C08B4D81FEAC1F126526254ED692AD4AC139BB293174BE1F29D32F31F9",
+      "SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13",
+      "emit asset 176006416354 less than price limit 10000000000000"
+    ],
+    [
+      "2026-12-15 22:44:50",
+      "4A4FA0C10B6C6BCBFE268CECF85DB6201DFB7686F8A5429297303A1B5812FD56",
+      "5971652",
+      "zs1ym398xgsa73kmayxnkvu2z3yatqr66dw32j0rjq7xp0qxdjw3syn9yt9ta7ntsskj5ftv5vl99m:5942000:845F8D9F9FE5B32A9DAA689D21F4CF1CDD8B713E1298BC8628237E23CBDEB6CB",
+      "SWAP:MAYA.CACAO:maya10y9d07kxqcl3ylcqjgph68p3r4l2clpkl7tpk7/u12urm4keq3d8ssh0cux3sxhgasvn3rmxdrh86xlrhzjstdkr78ehafxrg9d8lgdd68hugjktdlhdhsvqkrus8cr20wcktuxj08gn2sy9p:1e13",
+      "emit asset 5258849315402 less than price limit 10000000000000"
+    ]
+  ]
+}

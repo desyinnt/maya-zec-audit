@@ -1,0 +1,62 @@
+{
+  "lastblock_zec": [
+    {
+      "chain": "ZEC",
+      "last_observed_in": 3681330,
+      "last_signed_out": 19771980,
+      "mayachain": 19781283
+    }
+  ],
+  "mimir": {
+    "CONFMULTIPLIERBASISPOINTS-ZEC": 100000,
+    "HALTCHURNING": 1,
+    "HALTSIGNING": 0,
+    "HALTSIGNINGZEC": 1,
+    "HALTTRADING": 0,
+    "HALTZECCHAIN": 1,
+    "HALTZECTRADING": 1,
+    "MAXCONFIRMATIONS-ZEC": 30,
+    "MAXOUTBOUNDATTEMPTS": 0,
+    "OSTBPS-ZEC-ZEC": 50,
+    "SOLVENCYHALTZECCHAIN": 19781277,
+    "STOPSOLVENCYCHECKZEC": 0,
+    "ZECSHIELDEDMEMOENABLED": 1,
+    "ZECSHIELDEDMEMOTRIALDECRYPTION": 1
+  },
+  "prices": {
+    "coingecko_zec_usd": 684.92,
+    "maya_pool_ZEC": {
+      "assetPriceUSD": 682.5317441458556,
+      "status": "available"
+    }
+  },
+  "queried_at_utc": "2026-12-19 07:15:32",
+  "vaults": {
+    "gw7sks62ev": {
+      "address": "t1Wk5v6TGRrCoRh2jf3K37eZbFn55asyabp",
+      "maya_record_zat": 117826301446,
+      "onchain_balance_zat": 109668503542,
+      "onchain_snapshot": "2026-12-19 07:06:20",
+      "record_minus_onchain_zat": 8157797904
+    },
+    "rgju0n3tcm": {
+      "address": "t1Xb8hmoasL5wqQwnQKotWRhkwn22YWANXi",
+      "maya_record_zat": 88243821519,
+      "onchain_balance_zat": 88243821519,
+      "onchain_snapshot": "2026-12-19 07:06:29",
+      "record_minus_onchain_zat": 0
+    },
+    "shjsm28zt8": {
+      "address": "t1WYfvm1oWGbUDtP1nE1QxJ4RioF47Fbjxe",
+      "maya_record_zat": 89776299216,
+      "onchain_balance_zat": 89781559216,
+      "onchain_snapshot": "2026-12-19 07:06:25",
+      "record_minus_onchain_zat": -5260000
+    }
+  },
+  "version": {
+    "current": "1.135.4",
+    "next": "1.135.4",
+    "querier": "1.135.4"
+  }
+}

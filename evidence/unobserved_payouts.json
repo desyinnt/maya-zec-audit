@@ -1,0 +1,207 @@
+{
+  "funding_senders": {
+    "t1K5tsZv1pkcy13DdJbTyC5crJhcmPjMZGj": 16,
+    "t1Y9R2c7hf8m7PKcQ82rPXGjEKCuJPYSLkz": 27
+  },
+  "related_observed": [
+    {
+      "block": 3674955,
+      "fee": 15000,
+      "hash": "1368fcb782705cdc4a14ac842d782aa781ba9438dbb5e49a6a149c21e370194a",
+      "input_total": 85411685456,
+      "inputs": 1,
+      "into_sapling": 8971014,
+      "time_utc": "2026-12-14 05:35:48",
+      "transparent_outputs": [
+        [
+          "rgju0n3tcm",
+          85402699442
+        ]
+      ],
+      "vault": [
+        "rgju0n3tcm"
+      ]
+    },
+    {
+      "block": 3675413,
+      "fee": 15000,
+      "hash": "c9d6cef8c4d46c80b1eb51d4fd9b1da9cef5d54a796d87b7aab1211e8bb720a0",
+      "input_total": 21248797,
+      "inputs": 1,
+      "into_sapling": 471038,
+      "time_utc": "2026-12-14 08:49:23",
+      "transparent_outputs": [
+        [
+          "shjsm28zt8",
+          20762759
+        ]
+      ],
+      "vault": [
+        "shjsm28zt8"
+      ]
+    },
+    {
+      "block": 3680541,
+      "fee": 15000,
+      "hash": "16019beb8596d67a2cb3eef1bb6e204070f3f62f8111c7e5286ca17f273ca74f",
+      "input_total": 96773430628,
+      "inputs": 1,
+      "into_sapling": 169952,
+      "time_utc": "2026-12-15 20:24:12",
+      "transparent_outputs": [
+        [
+          "shjsm28zt8",
+          96773245676
+        ]
+      ],
+      "vault": [
+        "shjsm28zt8"
+      ]
+    },
+    {
+      "block": 3680648,
+      "fee": 15000,
+      "hash": "5ef47775b2802669e988189bf0523dbf919c166d54c09a971325a3654636a715",
+      "input_total": 3033244,
+      "inputs": 1,
+      "into_sapling": 170000,
+      "time_utc": "2026-12-15 21:02:26",
+      "transparent_outputs": [
+        [
+          "gw7sks62ev",
+          2848244
+        ]
+      ],
+      "vault": [
+        "gw7sks62ev"
+      ]
+    },
+    {
+      "block": 3680757,
+      "fee": 15000,
+      "hash": "40e355c08b4d81feac1f126526254ed692ad4ac139bb293174be1f29d32f31f9",
+      "input_total": 1525003,
+      "inputs": 1,
+      "into_sapling": 170000,
+      "time_utc": "2026-12-15 21:53:01",
+      "transparent_outputs": [
+        [
+          "gw7sks62ev",
+          1340003
+        ]
+      ],
+      "vault": [
+        "gw7sks62ev"
+      ]
+    },
+    {
+      "block": 3680875,
+      "fee": 20000,
+      "hash": "e6151b83dfea98fb494c6ac5cb9e1db0cbe4194838cfe164153ac60b4fc9345f",
+      "input_total": 9541642618,
+      "inputs": 2,
+      "into_sapling": 8150424094,
+      "time_utc": "2026-12-15 22:39:02",
+      "transparent_outputs": [
+        [
+          "rgju0n3tcm",
+          1391198524
+        ]
+      ],
+      "vault": [
+        "rgju0n3tcm"
+      ]
+    },
+    {
+      "block": 3680945,
+      "fee": 65000,
+      "hash": "845f8d9f9fe5b32a9daa689d21f4cf1cdd8b713e1298bc8628237e23cbdeb6cb",
+      "input_total": 101524159448,
+      "inputs": 11,
+      "into_sapling": 5942000,
+      "time_utc": "2026-12-15 23:15:10",
+      "transparent_outputs": [
+        [
+          "gw7sks62ev",
+          101518152448
+        ]
+      ],
+      "vault": [
+        "gw7sks62ev"
+      ]
+    },
+    {
+      "block": 3681040,
+      "fee": 90000,
+      "hash": "cb19ea2620f2a308bd38bd079faf325aad34017b5e6c40f9a9253a705e2746ec",
+      "input_total": 109668566542,
+      "inputs": 17,
+      "into_sapling": 8157747904,
+      "time_utc": "2026-12-15 23:48:56",
+      "transparent_outputs": [
+        [
+          "gw7sks62ev",
+          101510728638
+        ]
+      ],
+      "vault": [
+        "gw7sks62ev"
+      ]
+    },
+    {
+      "block": 3681293,
+      "fee": 15000,
+      "hash": "b9b2d4bac63507468420d0da13b057d7b19f538572e5fb3e68d2362432ba9814",
+      "input_total": 97925897545,
+      "inputs": 1,
+      "into_sapling": 8157707904,
+      "time_utc": "2026-12-16 01:35:17",
+      "transparent_outputs": [
+        [
+          "shjsm28zt8",
+          89768174641
+        ]
+      ],
+      "vault": [
+        "shjsm28zt8"
+      ]
+    }
+  ],
+  "unobserved": {
+    "3979701d74c56feaf3cbe9676f34dc7d9eb0459a387ceacb7070d501f5de5076": {
+      "block": 3680703,
+      "exact": true,
+      "fee": 90000,
+      "hash": "3979701d74c56feaf3cbe9676f34dc7d9eb0459a387ceacb7070d501f5de5076",
+      "input_total": 260000,
+      "input_values": {
+        "16250": 16
+      },
+      "inputs": 16,
+      "into_sapling": 170000,
+      "time_utc": "2026-12-15 21:27:15",
+      "transparent_outputs": [],
+      "vault": [
+        "shjsm28zt8"
+      ]
+    },
+    "c38ffc5d6f774ebc8fd4bc60877f723ee1b3b67df625dabfeaa2226c0095571a": {
+      "block": 3681237,
+      "exact": true,
+      "fee": 90000,
+      "hash": "c38ffc5d6f774ebc8fd4bc60877f723ee1b3b67df625dabfeaa2226c0095571a",
+      "input_total": 8157797904,
+      "input_values": {
+        "10000": 25,
+        "4078773952": 2
+      },
+      "inputs": 27,
+      "into_sapling": 8157707904,
+      "time_utc": "2026-12-16 01:06:39",
+      "transparent_outputs": [],
+      "vault": [
+        "gw7sks62ev"
+      ]
+    }
+  }
+}
